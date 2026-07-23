@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT 本地下载器</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div>
+          <h1>YT 本地下载器</h1>
+          <p>视频仅在本机处理</p>
+        </div>
+        <button id="refresh-button" class="icon-button" type="button" title="刷新">
+          ↻
+        </button>
+      </header>
+
+      <section id="status-card" class="status-card hidden" aria-live="polite">
+        <div class="status-heading">
+          <strong id="status-title">下载任务</strong>
+          <span id="status-percent"></span>
+        </div>
+        <p id="status-message"></p>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="status-detail" class="status-detail"></p>
+        <button id="cancel-button" class="secondary-button hidden" type="button">
+          取消任务
+        </button>
+      </section>
+
+      <section id="loading-card" class="notice-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <strong>正在读取当前视频</strong>
+          <p>获取公开媒体格式可能需要几秒钟。</p>
+        </div>
+      </section>
+
+      <section id="error-card" class="notice-card error hidden" role="alert">
+        <span class="notice-icon">!</span>
+        <div>
+          <strong>暂时无法下载</strong>
+          <p id="error-message"></p>
+        </div>
+      </section>
+
+      <section id="video-card" class="video-card hidden">
+        <img id="thumbnail" alt="" />
+        <div class="video-copy">
+          <h2 id="video-title"></h2>
+          <p id="video-meta"></p>
+        </div>
+      </section>
+
+      <section id="formats-section" class="formats hidden">
+        <div class="section-heading">
+          <h2>选择画质</h2>
+          <span id="format-count"></span>
+        </div>
+        <div id="format-list" class="format-list"></div>
+      </section>
+
+      <footer>
+        仅下载您拥有或已获授权保存的内容。暂不支持直播、受限内容和播放列表。
+      </footer>
+    </main>
+    <script type="module" src="./index.ts"></script>
+  </body>
+</html>
